@@ -36,22 +36,32 @@
 
 @interface CLSSenderStatusCaptureStore : NSObject
 @property (class, nonatomic, assign) NSInteger mockStatusCode;
+@property (class, nonatomic, assign) NSTimeInterval mockServerTime;
+@property (class, nonatomic, copy, nullable) NSDictionary *lastHeaders;
 @property (class, nonatomic, strong, nullable) NSArray<NSNumber *> *lastDeletedIds;
 @property (class, nonatomic, assign) NSInteger deleteCallCount;
 + (void)reset;
 @end
 @implementation CLSSenderStatusCaptureStore
 static NSInteger _storeMockStatus = 200;
+static NSTimeInterval _storeMockServerTime = 0;
+static NSDictionary *_storeLastHeaders;
 static NSArray<NSNumber *> *_storeLastDeletedIds;
 static NSInteger _storeDeleteCount = 0;
 + (NSInteger)mockStatusCode { return _storeMockStatus; }
 + (void)setMockStatusCode:(NSInteger)v { _storeMockStatus = v; }
++ (NSTimeInterval)mockServerTime { return _storeMockServerTime; }
++ (void)setMockServerTime:(NSTimeInterval)v { _storeMockServerTime = v; }
++ (NSDictionary *)lastHeaders { return _storeLastHeaders; }
++ (void)setLastHeaders:(NSDictionary *)v { _storeLastHeaders = [v copy]; }
 + (NSArray *)lastDeletedIds { return _storeLastDeletedIds; }
 + (void)setLastDeletedIds:(NSArray *)v { _storeLastDeletedIds = [v copy]; }
 + (NSInteger)deleteCallCount { return _storeDeleteCount; }
 + (void)setDeleteCallCount:(NSInteger)v { _storeDeleteCount = v; }
 + (void)reset {
     _storeMockStatus = 200;
+    _storeMockServerTime = 0;
+    _storeLastHeaders = nil;
     _storeLastDeletedIds = nil;
     _storeDeleteCount = 0;
 }
@@ -67,6 +77,8 @@ static NSInteger _storeDeleteCount = 0;
                                                         option:(ClsPostOption *)option {
     CLSSendResult *result = [[CLSSendResult alloc] init];
     result.statusCode = CLSSenderStatusCaptureStore.mockStatusCode;
+    result.serverTime = CLSSenderStatusCaptureStore.mockServerTime;
+    CLSSenderStatusCaptureStore.lastHeaders = headers;
     result.requestID = @"mock-cls-req-status";
     result.message = @"mock";
     return result;
@@ -219,6 +231,31 @@ static NSDictionary *CLSSStat_MakeEntry(NSString *topicId, NSNumber *logId) {
 }
 - (void)test_handleSendResult_D2_unauthorized_401_deletes {
     [self runStatus:401 expectKeep:NO label:@"D2 401 Unauthorized"];
+}
+
+- (void)test_handleSendResult_D2_clockSkew401_keeps {
+    CLSSenderStatusCaptureStore.mockStatusCode = 401;
+    CLSSenderStatusCaptureStore.mockServerTime = [[NSDate date] timeIntervalSince1970] + 7200;
+    NSArray *entries = @[CLSSStat_MakeEntry(@"status-branch", @40143)];
+
+    (void)[[LogSender sharedSender] sendLogsGroup:entries forTopic:@"status-branch"];
+
+    XCTAssertEqual(CLSSenderStatusCaptureStore.deleteCallCount, 0,
+                   @"D2 时钟偏差 401 应保留日志，等待下一轮定时重试");
+
+    CLSSenderStatusCaptureStore.mockStatusCode = 200;
+    CLSSenderStatusCaptureStore.mockServerTime = 0;
+    (void)[[LogSender sharedSender] sendLogsGroup:entries forTopic:@"status-branch"];
+
+    NSString *authorization = CLSSenderStatusCaptureStore.lastHeaders[@"Authorization"];
+    NSString *signTimePart = [[authorization componentsSeparatedByString:@"&"] filteredArrayUsingPredicate:
+                              [NSPredicate predicateWithFormat:@"SELF BEGINSWITH %@", @"q-sign-time="]].firstObject;
+    long long startTime = [[signTimePart componentsSeparatedByString:@"="].lastObject componentsSeparatedByString:@";"].firstObject.longLongValue;
+    long long expectedStartTime = (long long)[[NSDate date] timeIntervalSince1970] + 7200 - 60;
+    XCTAssertEqualWithAccuracy(startTime, expectedStartTime, 5,
+                               @"下一轮签名应使用校正后的服务端时间偏移");
+    XCTAssertEqual(CLSSenderStatusCaptureStore.deleteCallCount, 1,
+                   @"下一轮发送成功后应清理日志");
 }
 - (void)test_handleSendResult_D3_notFound_404_deletes {
     [self runStatus:404 expectKeep:NO label:@"D3 404 NotFound"];

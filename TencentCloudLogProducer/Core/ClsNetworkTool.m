@@ -1,8 +1,12 @@
 #import "CLSNetworkTool.h"
 #import <CommonCrypto/CommonHMAC.h>
+#import <math.h>
 #import "cls_lz4.h"
 #import "Reachability.h"
 #import "CLSSignatureTool.h"
+
+static const NSTimeInterval kCLSMinimumSignificantClockOffsetChange = 30;
+static NSTimeInterval gCLSServerTimeOffset = 0;
 
 @implementation ClsPostOption
 - (instancetype)init {
@@ -192,6 +196,7 @@
             // 正常响应
             result.statusCode = response.statusCode;
             result.requestID = response.allHeaderFields[@"x-cls-requestid"] ?: @"";
+            result.serverTime = [[response valueForHTTPHeaderField:@"x-cls-server-time"] doubleValue];
             // 解析响应体（支持UTF-8和GBK等编码，避免乱码）
             if (responseData.length > 0) {
                 NSString *responseStr = [[NSString alloc] initWithData:responseData encoding:NSUTF8StringEncoding];
@@ -293,7 +298,11 @@
     }
     
     // 8. 生成signed_time（对应C的snprintf(signed_time, ...)）
-    time_t now = time(NULL);
+    NSTimeInterval signingNow;
+    @synchronized (self) {
+        signingNow = [[NSDate date] timeIntervalSince1970] + gCLSServerTimeOffset;
+    }
+    time_t now = (time_t)signingNow;
     time_t startTime = now - 60;
     time_t endTime = now + expire;
     NSString *signedTime = [NSString stringWithFormat:@"%lu;%lu", (unsigned long)startTime, (unsigned long)endTime];
@@ -335,5 +344,17 @@
     return (status != NotReachable);
 }
 
++ (BOOL)updateServerTimeOffsetIfSignificant:(NSTimeInterval)serverTime {
+    if (serverTime <= 0) return NO;
+
+    NSTimeInterval candidateOffset = serverTime - [[NSDate date] timeIntervalSince1970];
+    @synchronized (self) {
+        if (fabs(candidateOffset - gCLSServerTimeOffset) <= kCLSMinimumSignificantClockOffsetChange) {
+            return NO;
+        }
+        gCLSServerTimeOffset = candidateOffset;
+        return YES;
+    }
+}
 
 @end

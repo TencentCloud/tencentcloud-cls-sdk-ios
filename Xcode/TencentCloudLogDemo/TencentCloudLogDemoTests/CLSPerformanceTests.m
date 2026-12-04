@@ -23,6 +23,10 @@ static NSString *const kPerfSecretId  = kCLSTestSecretId;
 static NSString *const kPerfSecretKey = kCLSTestSecretKey;
 static NSString *const kPerfTopic     = kCLSTestTopicId;
 
+@interface LogSender (ClockSkewIntegrationTest)
+- (BOOL)sendLogsGroup:(NSArray<NSDictionary *> *)groupLogs forTopic:(NSString *)topicID;
+@end
+
 @interface CLSPerformanceTests : XCTestCase
 @end
 
@@ -54,6 +58,39 @@ static NSString *const kPerfTopic     = kCLSTestTopicId;
         for (NSDictionary *r in rows) if (r[@"id"]) [ids addObject:r[@"id"]];
         if (ids.count) [storage deleteSentLogsWithIds:ids];
     }
+}
+
+- (void)test_01_realClockSkew401KeepsPendingLog {
+    Log *log = [Log message];
+    Log_Content *content = [Log_Content message];
+    content.key = @"message";
+    content.value = @"clock-skew-integration-test";
+    [log.contentsArray addObject:content];
+    log.time = (long long)([[NSDate date] timeIntervalSince1970] * 1000);
+
+    XCTestExpectation *written = [self expectationWithDescription:@"write pending log"];
+    [[ClsLogStorage sharedInstance] writeLog:log topicId:kPerfTopic completion:^(BOOL success, NSError *error) {
+        XCTAssertTrue(success, @"写入集成测试日志失败: %@", error);
+        [written fulfill];
+    }];
+    [self waitForExpectations:@[written] timeout:5.0];
+
+    NSArray<NSDictionary *> *pending = [[ClsLogStorage sharedInstance] queryPendingLogs:1];
+    XCTAssertEqual(pending.count, 1u);
+
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    XCTAssertTrue([CLSNetworkTool updateServerTimeOffsetIfSignificant:now + 7200]);
+    BOOL sent = [[LogSender sharedSender] sendLogsGroup:pending forTopic:kPerfTopic];
+
+    XCTAssertFalse(sent, @"未来两小时签名应被服务端拒绝");
+    XCTAssertEqual([[ClsLogStorage sharedInstance] queryPendingLogs:1].count, 1u,
+                   @"真实 401 携带服务端时间后，日志应保留到下一轮重试");
+
+    NSArray<NSDictionary *> *retryPending = [[ClsLogStorage sharedInstance] queryPendingLogs:1];
+    BOOL retrySent = [[LogSender sharedSender] sendLogsGroup:retryPending forTopic:kPerfTopic];
+    XCTAssertTrue(retrySent, @"校时后的下一轮真实发送应成功");
+    XCTAssertEqual([[ClsLogStorage sharedInstance] queryPendingLogs:1].count, 0u,
+                   @"真实 200 后应清理本地测试日志");
 }
 
 #pragma mark - #19 MTR 结果释放（弱引用验证）
