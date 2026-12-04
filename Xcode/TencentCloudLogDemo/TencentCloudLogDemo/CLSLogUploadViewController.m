@@ -14,10 +14,10 @@
     self.view.backgroundColor = [UIColor whiteColor];
     self.title = @"日志上传";
     
-    //初始化sender
-    ClsLogSenderConfig *config = [ClsLogSenderConfig configWithEndpoint:@""
-                                                      accessKeyId:@""
-                                                        accessKey:@""];
+    // 请从安全配置注入 endpoint、SecretId 与 SecretKey，勿将真实凭据提交到源码。
+    ClsLogSenderConfig *config = [ClsLogSenderConfig configWithEndpoint:@"YOUR_CLS_ENDPOINT"
+                                                      accessKeyId:@"YOUR_SECRET_ID"
+                                                        accessKey:@"YOUR_SECRET_KEY"];
     _sender = [LogSender sharedSender];
     [_sender setConfig:config];
     [_sender start];
@@ -54,7 +54,7 @@
              logItem.time = [timestamp longLongValue]; // 日志时间戳（与写入时间一致）
         
         [[ClsLogStorage sharedInstance] writeLog:logItem
-                                         topicId:@"topicid"
+                                         topicId:@"YOUR_TOPIC_ID"
                                        completion:^(BOOL success, NSError *error) {
             if (success) {
                 NSLog(@"日志写入成功（第 %d 条），等待发送", i + 1);

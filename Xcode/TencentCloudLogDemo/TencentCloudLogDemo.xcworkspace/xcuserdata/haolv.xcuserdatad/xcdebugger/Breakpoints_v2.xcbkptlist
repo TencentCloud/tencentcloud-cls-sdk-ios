@@ -1095,6 +1095,36 @@
                   endingLineNumber = "390"
                   offsetFromSymbolStart = "3352">
                </Location>
+               <Location
+                  uuid = "8604316A-2880-4728-80FF-E3C2F5B4F859 - 1bb836ceed589505"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__71-[CLSMultiInterfaceHttping startHttpingWithNetworkFrameworkCompletion:]_block_invoke.179"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/NetWorkDiagnosis/CLSHttpingV2.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "386"
+                  endingLineNumber = "386"
+                  offsetFromSymbolStart = "2445">
+               </Location>
+               <Location
+                  uuid = "8604316A-2880-4728-80FF-E3C2F5B4F859 - 47fe9e7e2b312eff"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__71-[CLSMultiInterfaceHttping startHttpingWithNetworkFrameworkCompletion:]_block_invoke.53"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/NetWorkDiagnosis/CLSHttpingV2.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "386"
+                  endingLineNumber = "386"
+                  offsetFromSymbolStart = "2072">
+               </Location>
             </Locations>
          </BreakpointContent>
       </BreakpointProxy>
@@ -1102,7 +1132,7 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "DE13BBDA-AEB4-4382-B2B8-F4BB044A6BC4"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "../../TencentCloudLogProducer/Core/ClsLogSender.m"
@@ -1165,14 +1195,16 @@
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
             uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C"
-            shouldBeEnabled = "Yes"
+            shouldBeEnabled = "No"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "../../TencentCloudLogProducer/Core/ClsLogStorage.m"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
             startingLineNumber = "320"
-            endingLineNumber = "320">
+            endingLineNumber = "320"
+            landmarkName = "-deleteSentLogsWithIds:"
+            landmarkType = "7">
             <Locations>
                <Location
                   uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C - d6eb601800d96644"
@@ -1204,7 +1236,179 @@
                   endingLineNumber = "320"
                   offsetFromSymbolStart = "53">
                </Location>
+               <Location
+                  uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C - 72f5e7033674f86c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__39-[ClsLogStorage deleteSentLogsWithIds:]_block_invoke"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogStorage.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "320"
+                  endingLineNumber = "320"
+                  offsetFromSymbolStart = "1172">
+               </Location>
+               <Location
+                  uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C - 72f5e7033674f86c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__39-[ClsLogStorage deleteSentLogsWithIds:]_block_invoke"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogStorage.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "320"
+                  endingLineNumber = "320"
+                  offsetFromSymbolStart = "1230">
+               </Location>
+               <Location
+                  uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C - 72f5e7033674f86c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__39-[ClsLogStorage deleteSentLogsWithIds:]_block_invoke"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogStorage.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "320"
+                  endingLineNumber = "320"
+                  offsetFromSymbolStart = "1136">
+               </Location>
+               <Location
+                  uuid = "ADB054D1-94C7-41C7-8D44-D676566F290C - 72f5e7033674f86c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__39-[ClsLogStorage deleteSentLogsWithIds:]_block_invoke"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogStorage.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "320"
+                  endingLineNumber = "320"
+                  offsetFromSymbolStart = "1196">
+               </Location>
             </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "F4F2CEF0-02EB-4116-8D36-2804454ECEEE"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "../../TencentCloudLogProducer/Core/ClsLogSender.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "314"
+            endingLineNumber = "314"
+            landmarkName = "-handleSendResult:logIds:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "F4F2CEF0-02EB-4116-8D36-2804454ECEEE - f9ea5e2cad1c5680"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[LogSender handleSendResult:logIds:]"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogSender.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "314"
+                  endingLineNumber = "314"
+                  offsetFromSymbolStart = "854">
+               </Location>
+               <Location
+                  uuid = "F4F2CEF0-02EB-4116-8D36-2804454ECEEE - f9ea5e2cad1c5680"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[LogSender handleSendResult:logIds:]"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsLogSender.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "314"
+                  endingLineNumber = "314"
+                  offsetFromSymbolStart = "928">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "03D08162-6E46-4C0B-BE92-7250EB84CEBB"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "../../TencentCloudLogProducer/Core/ClsNetworkTool.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "301"
+            endingLineNumber = "301"
+            landmarkName = "+generateSignatureWithSecretId:secretKey:method:path:params:headers:expire:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "03D08162-6E46-4C0B-BE92-7250EB84CEBB - c8a19ca23d08d328"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "+[CLSNetworkTool generateSignatureWithSecretId:secretKey:method:path:params:headers:expire:]"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsNetworkTool.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "302"
+                  endingLineNumber = "302"
+                  offsetFromSymbolStart = "2808">
+               </Location>
+               <Location
+                  uuid = "03D08162-6E46-4C0B-BE92-7250EB84CEBB - c8a19ca23d08d328"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "+[CLSNetworkTool generateSignatureWithSecretId:secretKey:method:path:params:headers:expire:]"
+                  moduleName = "TencentCloudLogProducer"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/haolv/WorkSpace/cls_team/sdk/tencentcloud-cls-sdk-ios/TencentCloudLogProducer/Core/ClsNetworkTool.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "302"
+                  endingLineNumber = "302"
+                  offsetFromSymbolStart = "2236">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "66341696-40F1-4691-AC37-047FCA9C8566"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "../../TencentCloudLogProducer/Core/ClsLogSender.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "295"
+            endingLineNumber = "295"
+            landmarkName = "-handleSendResult:logIds:"
+            landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

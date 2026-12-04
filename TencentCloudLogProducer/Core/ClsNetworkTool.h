@@ -21,6 +21,7 @@
 @property (nonatomic, assign) NSInteger statusCode; // HTTP状态码
 @property (nonatomic, copy) NSString *requestID; // 服务端返回的RequestID
 @property (nonatomic, copy) NSString *message; // 错误信息
+@property (nonatomic, assign) NSTimeInterval serverTime; // 401 响应中的 x-cls-server-time（Unix 秒）
 @end
 
 // 网络工具类（处理签名、压缩、HTTP请求）
@@ -61,5 +62,8 @@
 + (uint64_t)sizeOfLogGroupList:(LogGroupList *)logGroupList;
 
 + (BOOL)isNetworkAvailable;
+
+// 使用服务端时间更新签名时钟偏移；仅当偏移变化超过 30 秒时返回 YES。
++ (BOOL)updateServerTimeOffsetIfSignificant:(NSTimeInterval)serverTime;
 
 @end

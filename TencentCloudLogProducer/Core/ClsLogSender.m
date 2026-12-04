@@ -311,9 +311,11 @@ NSString * const kCLSErrorInvalidUin = @"InvalidUin";
                                 || statusCode == 429
                                 || statusCode == 408
                                 || statusCode == 403;
+    BOOL isClockSkew = statusCode == 401
+                    && [CLSNetworkTool updateServerTimeOffsetIfSignificant:result.serverTime];
     BOOL isOutsideHttpRange = (statusCode > 0 && (statusCode < 100 || statusCode > 599));
 
-    BOOL shouldKeepLogs = isNetworkError || isTransientServerError || isOutsideHttpRange;
+    BOOL shouldKeepLogs = isNetworkError || isTransientServerError || isClockSkew || isOutsideHttpRange;
 
     if (shouldKeepLogs) {
         CLSLog(@"Sending failed (status code: %ld), keep log entry %lu, error: %@",
@@ -352,7 +354,7 @@ NSString * const kCLSErrorInvalidUin = @"InvalidUin";
     NSMutableDictionary *headers = [NSMutableDictionary dictionary];
     headers[@"Host"] = cfg.endpoint;
     headers[@"Content-Type"] = @"application/x-protobuf";
-    headers[@"User-Agent"] = @"tencent-log-sdk-ios v3.3.2";
+    headers[@"User-Agent"] = @"tencent-log-sdk-ios v3.3.3";
     headers[@"x-cls-trace-id"] = [[NSUUID UUID] UUIDString];
     headers[@"x-cls-add-source"] = @"1";
 
